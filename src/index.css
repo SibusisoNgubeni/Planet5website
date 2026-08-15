@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .tick-rule {
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--tw-color-line, rgba(21, 19, 15, 0.12)) 0,
+      rgba(21, 19, 15, 0.12) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+  .tick-rule-dark {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(244, 239, 228, 0.14) 0,
+      rgba(244, 239, 228, 0.14) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(21, 19, 15, 0.12);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ac7c4a;
+  border: 2px solid #f4efe4;
+  box-shadow: 0 0 0 1px #ac7c4a;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
