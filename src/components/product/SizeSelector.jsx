@@ -22,7 +22,7 @@ export default function SizeSelector({ sizes, selected, onSelect }) {
           </button>
         ))}
       </div>
-      {showDims && <DimensionReadout width={selected.w} depth={selected.d} height={selected.h} unit={'"'} />}
+      {showDims && <DimensionReadout width={selected.w} depth={selected.d} height={selected.h} unit=" cm" />}
     </div>
   );
 }

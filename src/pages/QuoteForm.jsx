@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
+import useSeo from "../hooks/useSeo";
 import { PRODUCTS } from "../data/products";
 import { STEP_LABELS } from "../validation/quoteValidation";
 import { useQuoteWizardSteps } from "../hooks/useQuoteWizardSteps";
@@ -16,6 +17,7 @@ import ReviewStep from "../components/quote/steps/ReviewStep";
 import QuoteConfirmation from "../components/quote/QuoteConfirmation";
 
 export default function QuoteForm() {
+  useSeo({ title: "Free Quote | Custom Furniture, Kitchens & Renovations in Rustenburg | Planet 5", description: "Request a free quote from Planet 5 for custom furniture, kitchen cabinets, wardrobes, tiling or renovations in Rustenburg and the North West.", path: "/quote" });
   const [searchParams] = useSearchParams();
   const preset = PRODUCTS.find((p) => p.id === searchParams.get("product"));
   const { files, inputRef, openPicker, onFiles } = useFileAttachments();
@@ -28,7 +30,7 @@ export default function QuoteForm() {
     defaultValues: {
       category: preset ? preset.category : "furniture",
       layout: preset ? `Interested in the ${preset.name}.` : "",
-      width: "", depth: "", height: "", unit: "in",
+      width: "", depth: "", height: "", unit: "cm",
       name: "", email: "", phone: "",
     },
   });
@@ -45,8 +47,8 @@ export default function QuoteForm() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <div className="max-w-2xl mx-auto px-6 md:px-10 py-14">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] mb-3 text-walnut">Custom Quote</p>
-        <h1 className="font-display text-4xl mb-8">Let&apos;s spec your project.</h1>
+        <p className="font-mono text-xs uppercase tracking-[0.25em] mb-3 text-walnut">Free quote</p>
+        <h1 className="font-display text-4xl mb-8">Tell us about your project.</h1>
 
         <StepIndicator step={step} />
 

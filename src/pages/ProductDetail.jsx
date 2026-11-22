@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Check, ShoppingBag } from "lucide-react";
 import { catInfo } from "../data/categories";
 import { PRODUCTS } from "../data/products";
-import { fmt } from "../utils/format";
+import useSeo from "../hooks/useSeo";
 import { useProductSelection } from "../hooks/useProductSelection";
 import ImageGallery from "../components/product/ImageGallery";
 import FinishSelector from "../components/product/FinishSelector";
@@ -16,6 +16,11 @@ export default function ProductDetail() {
   const { id } = useParams();
   const product = PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
   const cat = catInfo(product.category);
+  useSeo({
+    title: `${product.name} | ${cat.label} in Rustenburg | Planet 5`,
+    description: `${product.blurb} Made and fitted by Planet 5 in Rustenburg and the North West. Request a free quote.`,
+    path: `/product/${product.id}`,
+  });
 
   const {
     finishes, activeImg, setActiveImg, finish, setFinish,
@@ -44,9 +49,7 @@ export default function ProductDetail() {
             </div>
             <h1 className="font-display text-4xl mb-3">{product.name}</h1>
             <p className="font-body text-base opacity-70 mb-5 max-w-md">{product.blurb}</p>
-            <p className="font-mono text-2xl mb-8">
-              {fmt(product.price)} <span className="text-sm opacity-50">/ {product.unit}</span>
-            </p>
+            <div className="mb-8" />
 
             <FinishSelector finishes={finishes} selected={finish} onSelect={setFinish} />
             <SizeSelector sizes={product.sizes} selected={size} onSelect={setSize} />
@@ -59,11 +62,11 @@ export default function ProductDetail() {
               >
                 {added ? (
                   <>
-                    <Check size={16} /> Added
+                    <Check size={16} /> Added to list
                   </>
                 ) : (
                   <>
-                    <ShoppingBag size={16} /> Add to Cart
+                    <ShoppingBag size={16} /> Add to Quote List
                   </>
                 )}
               </button>
@@ -71,7 +74,7 @@ export default function ProductDetail() {
                 onClick={() => navigate(`/quote?product=${product.id}`)}
                 className="font-body text-sm px-6 py-3 rounded-full border border-line transition-colors"
               >
-                Request Custom Quote
+                Request a Quote
               </button>
             </div>
           </motion.div>

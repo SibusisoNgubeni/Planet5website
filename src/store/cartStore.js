@@ -31,5 +31,4 @@ export const useCartStore = create((set, get) => ({
   clear: () => set({ items: [] }),
 
   count: () => get().items.reduce((s, i) => s + i.qty, 0),
-  subtotal: () => get().items.reduce((s, i) => s + i.qty * i.price, 0),
 }));

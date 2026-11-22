@@ -1,6 +1,6 @@
-# Augur & Oak
+# Planet5
 
-Custom furniture, fitted cabinets, and home theater audio — React SPA.
+Planet 5: custom furniture, kitchen cabinets, wardrobes, tiling, renovations and home audio in Rustenburg and the North West. React SPA.
 
 ## Stack
 - React + Vite
@@ -23,7 +23,8 @@ src/
 
   data/                       static mock data (would be replaced by a real API)
     products.js
-    categories.js
+    categories.js               services, finishes, SEO descriptions
+    seo.js                      site URL and service areas
 
   services/                   data-access layer — the only place that "fetches"
     productService.js           fetchProducts, filterProducts
@@ -36,12 +37,13 @@ src/
     cartStore.js               zustand store — state only, no derived values
 
   hooks/                      stateful logic, reusable across components
-    useCart.js                  cart selectors/derived values (count, subtotal)
+    useCart.js                  cart selectors/derived values (count)
     useCatalogFilter.js         category + search filtering
     useProductSelection.js      finish/size/qty/gallery state + add-to-cart
     useQuoteWizardSteps.js      step navigation for the wizard
     useFileAttachments.js       file picker state
     useQuoteSubmit.js           wraps quoteService, exposes status/reference
+    useSeo.js                   per-route title, description, canonical, JSON-LD
     useScrollToTop.js           scroll-to-top on route change
     useTransparentOnHome.js     nav transparency behavior
 
@@ -67,6 +69,12 @@ two files. `hooks` hold all state and side effects; `components` are pure
 props-in/UI-out and don't know where their data comes from. `pages` just wire
 a hook to a handful of components. `validation` is standalone so form rules
 can be tested or reused without rendering anything.
+
+## Content to update before launch
+- `src/data/seo.js`, `index.html`, `public/sitemap.xml`, `public/robots.txt`: replace `www.planet5.co.za` with the real domain.
+- `src/data/products.js`: swap the placeholder picsum photos for real project photos.
+- Add phone, WhatsApp and street address to the footer and the JSON-LD in `index.html`.
+- The site shows no prices: products have no price field and the cart is a quote list.
 
 ## Run it
 ```bash

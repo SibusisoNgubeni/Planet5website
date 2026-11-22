@@ -45,3 +45,10 @@ input[type="range"]::-webkit-slider-thumb {
 body {
   font-family: "Inter", sans-serif;
 }
+
+/* Subtle nod to the South African flag colours. */
+.sa-stripe {
+  height: 4px;
+  background: linear-gradient(to right,
+    #007749 0 25%, #FFB81C 25% 40%, #000000 40% 55%, #DE3830 55% 75%, #002395 75% 100%);
+}

@@ -3,12 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ShoppingBag } from "lucide-react";
 import { useCart } from "../../hooks/useCart";
-import { fmt } from "../../utils/format";
 import CartLineItem from "./CartLineItem";
 
 export default function CartDrawer() {
   const navigate = useNavigate();
-  const { items, subtotal, drawerOpen, setDrawerOpen, updateQty, removeItem } = useCart();
+  const { items, drawerOpen, setDrawerOpen, updateQty, removeItem } = useCart();
 
   return (
     <AnimatePresence>
@@ -29,7 +28,7 @@ export default function CartDrawer() {
             className="relative w-full max-w-md h-full flex flex-col bg-paper text-ink"
           >
             <div className="flex items-center justify-between px-6 py-5 border-b border-line">
-              <h2 className="font-display text-2xl">Your Cart</h2>
+              <h2 className="font-display text-2xl">Your Quote List</h2>
               <button onClick={() => setDrawerOpen(false)} className="p-1">
                 <X size={20} />
               </button>
@@ -39,7 +38,7 @@ export default function CartDrawer() {
               <div className="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center">
                 <ShoppingBag size={28} className="opacity-30" />
                 <p className="font-body text-sm opacity-60">
-                  Your cart is empty. Browse the catalog to add pieces.
+                  Your quote list is empty. Browse our work and add what you like.
                 </p>
                 <button
                   onClick={() => {
@@ -48,7 +47,7 @@ export default function CartDrawer() {
                   }}
                   className="font-body text-sm px-5 py-2.5 rounded-full mt-2 bg-ink text-paper"
                 >
-                  Browse Catalog
+                  Browse our work
                 </button>
               </div>
             ) : (
@@ -59,12 +58,8 @@ export default function CartDrawer() {
                   ))}
                 </div>
                 <div className="px-6 py-5 border-t border-line">
-                  <div className="flex justify-between font-body text-sm mb-1">
-                    <span className="opacity-60">Subtotal</span>
-                    <span className="font-mono">{fmt(subtotal)}</span>
-                  </div>
-                  <p className="font-body text-xs opacity-50 mb-5">
-                    Final pricing confirmed after design review.
+                  <p className="font-body text-xs opacity-60 mb-5">
+                    We quote after a site visit and measure, free of charge.
                   </p>
                   <button
                     onClick={() => {
@@ -73,7 +68,7 @@ export default function CartDrawer() {
                     }}
                     className="w-full font-body text-sm px-6 py-3 rounded-full bg-brass text-ink"
                   >
-                    Request Quote for Cart
+                    Request a quote for these items
                   </button>
                 </div>
               </>

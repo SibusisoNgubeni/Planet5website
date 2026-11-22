@@ -26,7 +26,6 @@ export function useProductSelection(product) {
       lineId: `${product.id}-${finish.name}-${size.label}`,
       id: product.id,
       name: product.name,
-      price: product.price,
       category: product.category,
       finish: finish.name,
       size: size.label,

@@ -13,10 +13,9 @@ export function useCart() {
   const clear = useCartStore((s) => s.clear);
 
   const count = items.reduce((sum, i) => sum + i.qty, 0);
-  const subtotal = items.reduce((sum, i) => sum + i.qty * i.price, 0);
 
   return {
-    items, count, subtotal, drawerOpen,
+    items, count, drawerOpen,
     setDrawerOpen, addItem, updateQty, removeItem, clear,
   };
 }

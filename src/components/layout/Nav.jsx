@@ -19,7 +19,7 @@ export default function Nav({ search, setSearch }) {
         >
           <img
             src="/planet_5_logo.png"
-            alt="Logo"
+            alt="Planet 5 logo"
             className="h-15 w-20"
           />
         </button>
@@ -50,7 +50,7 @@ export default function Nav({ search, setSearch }) {
               setSearch(e.target.value);
               navigate("/catalog");
             }}
-            placeholder="Search pieces…"
+            placeholder="Search our work…"
             className="bg-transparent outline-none text-sm font-body w-full text-ink placeholder:text-ink/60"
           />
         </div>
@@ -60,7 +60,7 @@ export default function Nav({ search, setSearch }) {
           onClick={() => navigate("/quote")}
           className="hidden sm:inline-flex font-body text-sm px-4 py-2 rounded-full transition-transform hover:-translate-y-0.5 bg-brass text-ink"
         >
-          Request a Quote
+          Free quote
         </button>
 
         {/* Cart */}

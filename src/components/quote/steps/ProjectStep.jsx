@@ -20,7 +20,7 @@ export default function ProjectStep({ register, errors, category, setValue }) {
       <textarea
         {...register("layout", layoutRules)}
         rows={5}
-        placeholder="Room dimensions, style direction, must-haves…"
+        placeholder="Your town or suburb (e.g. Cashan, Rustenburg), room sizes, style, must-haves…"
         className="w-full rounded-sm p-4 font-body text-sm outline-none bg-ink2 text-paper border border-line"
       />
       {errors.layout && <p className="text-xs mt-2 text-[#B5462F]">{errors.layout.message}</p>}

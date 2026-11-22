@@ -23,7 +23,7 @@ export default function DimensionsStep({ register, errors, unit, setValue }) {
       </div>
       <div className="h-6 tick-rule my-4" />
       <div className="flex gap-2">
-        {["in", "cm"].map((u) => (
+        {["cm", "mm"].map((u) => (
           <button
             type="button"
             key={u}

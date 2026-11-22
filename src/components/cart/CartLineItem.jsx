@@ -1,6 +1,5 @@
 import React from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { fmt } from "../../utils/format";
 
 export default function CartLineItem({ item, onQtyChange, onRemove }) {
   return (
@@ -27,7 +26,6 @@ export default function CartLineItem({ item, onQtyChange, onRemove }) {
               <Plus size={11} />
             </button>
           </div>
-          <p className="font-mono text-sm">{fmt(item.price * item.qty)}</p>
         </div>
       </div>
       <button onClick={() => onRemove(item.lineId)} className="opacity-40 hover:opacity-100 shrink-0">

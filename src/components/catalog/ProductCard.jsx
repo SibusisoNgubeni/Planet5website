@@ -2,7 +2,6 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { catInfo } from "../../data/categories";
-import { fmt } from "../../utils/format";
 
 export default function ProductCard({ product, index = 0, showCategory = true }) {
   const navigate = useNavigate();
@@ -19,7 +18,7 @@ export default function ProductCard({ product, index = 0, showCategory = true })
       <div className="overflow-hidden rounded-sm mb-4 border border-line">
         <img
           src={product.images[0]}
-          alt={product.name}
+          alt={`${product.name} - ${cat.label} by Planet 5, Rustenburg`}
           className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
         />
       </div>
@@ -32,10 +31,7 @@ export default function ProductCard({ product, index = 0, showCategory = true })
         </div>
       )}
       <h3 className="font-display text-xl mb-1">{product.name}</h3>
-      <p className="font-body text-sm opacity-70 mb-1 line-clamp-2">{product.blurb}</p>
-      <p className="font-mono text-sm">
-        {fmt(product.price)} <span className="opacity-50">/ {product.unit}</span>
-      </p>
+      <p className="font-body text-sm opacity-70 line-clamp-2">{product.blurb}</p>
     </motion.button>
   );
 }

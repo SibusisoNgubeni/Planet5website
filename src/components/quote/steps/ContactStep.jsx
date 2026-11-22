@@ -33,6 +33,7 @@ export default function ContactStep({ register, errors, files, inputRef, openPic
       </label>
       <input
         {...register("phone")}
+        placeholder="e.g. 082 123 4567"
         className="w-full rounded-sm p-3 font-body text-sm outline-none mb-6 bg-ink2 text-paper border border-line"
       />
 
